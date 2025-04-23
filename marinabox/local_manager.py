@@ -8,6 +8,7 @@ from typing import List, Optional
 from datetime import datetime, timezone
 
 from .models import BrowserSession
+import fickling
 
 class LocalContainerManager:
     def __init__(self, base_debug_port: int = 4002, base_vnc_port: int = 5002, base_computer_use_port: int = 8002):
@@ -39,7 +40,7 @@ class LocalContainerManager:
         try:
             if self.storage_path.exists():
                 with open(self.storage_path, 'rb') as f:
-                    self.sessions = pickle.load(f)
+                    self.sessions = fickling.load(f)
                     
                 # Verify containers still exist and remove stale sessions
                 active_containers = {c.id for c in self.client.containers.list()}
@@ -195,7 +196,7 @@ class LocalContainerManager:
         try:
             if self.closed_storage_path.exists():
                 with open(self.closed_storage_path, 'rb') as f:
-                    self.closed_sessions = pickle.load(f)
+                    self.closed_sessions = fickling.load(f)
         except Exception as e:
             print(f"Error loading closed sessions: {e}")
             self.closed_sessions = {}
