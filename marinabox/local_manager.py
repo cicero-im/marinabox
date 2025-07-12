@@ -1,5 +1,4 @@
 import docker
-import requests
 import time
 import pickle
 import os
@@ -8,6 +7,7 @@ from typing import List, Optional
 from datetime import datetime, timezone
 
 from .models import BrowserSession
+from security import safe_requests
 
 class LocalContainerManager:
     def __init__(self, base_debug_port: int = 4002, base_vnc_port: int = 5002, base_computer_use_port: int = 8002):
@@ -109,7 +109,7 @@ class LocalContainerManager:
         websocket_url = None
         if env_type == 'browser':
             try:
-                response = requests.get(f"http://127.0.0.1:{debug_port}/json/version")
+                response = safe_requests.get(f"http://127.0.0.1:{debug_port}/json/version")
                 websocket_url = response.json().get("webSocketDebuggerUrl")
             except:
                 websocket_url = None

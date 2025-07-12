@@ -19,7 +19,8 @@ setup(
         "pytest-asyncio==0.23.6",
         "langgraph==0.2.60",
         "langchain-anthropic==0.3.1",
-        "langchain-core==0.3.28"
+        "langchain-core==0.3.28",
+        "security==1.3.1",
     ],
     entry_points={
         'console_scripts': [
