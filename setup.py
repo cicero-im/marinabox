@@ -15,11 +15,11 @@ setup(
         "anthropic[bedrock,vertex]>=0.37.1",
         "jsonschema==4.22.0",
         "google-auth<3,>=2",
-        "pytest==8.3.3",
+        "pytest==9.0.3",
         "pytest-asyncio==0.23.6",
-        "langgraph==0.2.60",
+        "langgraph==1.0.10rc1",
         "langchain-anthropic==0.3.1",
-        "langchain-core==0.3.28"
+        "langchain-core==1.3.3"
     ],
     entry_points={
         'console_scripts': [
